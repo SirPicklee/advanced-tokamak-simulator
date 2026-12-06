@@ -72,8 +72,8 @@ A comprehensive, interactive 3D simulation of a tokamak fusion reactor with 62+ 
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/tokamak-simulation.git
-cd tokamak-simulation
+git clone https://github.com/SirPicklee/advanced-tokamak-simulator.git
+cd advanced-tokamak-simulator
 ```
 
 2. **Open in browser**
@@ -88,6 +88,25 @@ python -m http.server 8000
 - Click tools menu to enable features
 - Use mouse to rotate/zoom camera
 - Toggle physics features in real-time
+
+## 📐 Grad-Shafranov Equilibrium
+
+**Tools → 📐 GS Equilibrium (ITER)** replaces the circular model plasma with a real MHD equilibrium:
+a free-boundary solution of the Grad-Shafranov equation for ITER at 15 MA (coil set and currents of
+A. Portone, *Nucl. Fusion* 44, 265 (2004)), computed by the
+[grad-shafranov](https://github.com/SirPicklee/grad-shafranov) solver and embedded in the page as JSON.
+
+- The last closed flux surface (with the lower X-point), flux surfaces coloured by the safety factor q,
+  the magnetic axis and X-point rings, and the CS/PF coils of that equilibrium
+- A panel with I_p, κ, δ, q0, q95, l_i(3), β_p, β_N, β_t, volume, a poloidal section and the q and p profiles
+- Shown scaled to this scene (R₀ = 2 m) with the magnetic axis at the midplane; the panel gives the real ITER values
+- **📂 Load Equilibrium JSON** loads any other file written by `gs.export` (schema `grad-shafranov/equilibrium`)
+
+To regenerate the embedded data, from the grad-shafranov project:
+```bash
+python scripts/export_portone.py
+python scripts/embed_in_simulator.py ../advanced-tokamak-simulator/index_complete.html
+```
 
 ## 🎮 Controls
 
@@ -112,7 +131,7 @@ python -m http.server 8000
 
 This simulation includes:
 - Real tokamak geometry (aspect ratio, elongation, triangularity)
-- Grad-Shafranov equilibrium solver
+- Free-boundary Grad-Shafranov equilibrium of ITER, computed by a separate Python solver ([grad-shafranov](https://github.com/SirPicklee/grad-shafranov)) and embedded in the page (see below)
 - MHD stability calculations
 - Neoclassical transport theory
 - Empirical scaling laws (ITER H98, etc.)
